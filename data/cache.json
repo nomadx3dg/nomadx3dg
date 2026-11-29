@@ -20,6 +20,13 @@
       "language": "C++",
       "repo": "bareboxn",
       "stars": 0
+    },
+    {
+      "description": "An open-source, ML-powered visual investigation engine for image matching, recognition, OCR, and web-scale visual discovery.",
+      "forks": 0,
+      "language": "Python",
+      "repo": "breadwitness",
+      "stars": 0
     }
   ]
 }

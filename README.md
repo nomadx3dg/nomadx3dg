@@ -20,6 +20,7 @@ I'm Nomad, a student and a maker. I'm into philosophy, programming and drawing, 
 <a href="https://github.com/nomadx3dg/echostar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-2.svg?v=0a5d8ebb"><img src="assets/light/pin-2.svg?v=afe6cef8" width="49%" alt="echostar: chess engine that learns how you play, then plays your style while staying correct." /></picture></a>
 
 <a href="https://github.com/nomadx3dg/bareboxn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-3.svg?v=8a0972fe"><img src="assets/light/pin-3.svg?v=54932e6f" width="49%" alt="bareboxn: A native rootless Linux and BSD OS emulator. " /></picture></a>
+<a href="https://github.com/nomadx3dg/breadwitness"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-4.svg?v=9545cf5c"><img src="assets/light/pin-4.svg?v=80d8d35a" width="49%" alt="breadwitness: An open-source, ML-powered visual investigation engine for image matching, recognition, OCR, and web-scale visual discovery." /></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-stack.svg?v=034fa282"><img src="assets/light/h-stack.svg?v=da1aef07" width="100%" alt="Stack" /></picture>
 
@@ -27,11 +28,11 @@ I'm Nomad, a student and a maker. I'm into philosophy, programming and drawing, 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-latest.svg?v=514eed82"><img src="assets/light/h-latest.svg?v=d57115ad" width="100%" alt="Recent" /></picture>
 
-<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=246fd0d7"><img src="assets/light/latest.svg?v=f6a56d7b" width="100%" alt="Recent GitHub activity" /></picture></a>
+<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=8ee4e61d"><img src="assets/light/latest.svg?v=d0b6b573" width="100%" alt="Recent GitHub activity" /></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-activity.svg?v=2367f981"><img src="assets/light/h-activity.svg?v=59a9d7ca" width="100%" alt="Activity" /></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=88ee8d3c"><img src="assets/light/heatmap.svg?v=f1fd567b" width="100%" alt="Contribution activity, past year" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=a9d1d4d0"><img src="assets/light/heatmap.svg?v=102bd81d" width="100%" alt="Contribution activity, past year" /></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/langs-wide.svg?v=6b21ca60"><img src="assets/light/langs-wide.svg?v=842f4268" width="100%" alt="Top languages" /></picture>
 
