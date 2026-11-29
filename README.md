@@ -31,7 +31,7 @@ I'm Nomad, a student and a maker. I'm into philosophy, programming and drawing, 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-activity.svg?v=2367f981"><img src="assets/light/h-activity.svg?v=59a9d7ca" width="100%" alt="Activity" /></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=6974af84"><img src="assets/light/heatmap.svg?v=086bd576" width="100%" alt="Contribution activity, past year" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=88ee8d3c"><img src="assets/light/heatmap.svg?v=f1fd567b" width="100%" alt="Contribution activity, past year" /></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/langs-wide.svg?v=6b21ca60"><img src="assets/light/langs-wide.svg?v=842f4268" width="100%" alt="Top languages" /></picture>
 
