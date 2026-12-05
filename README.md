@@ -19,22 +19,19 @@ I'm Nomad, a student and a maker. I'm into philosophy, programming and drawing, 
 <a href="https://github.com/nomadx3dg/cubicle"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-1.svg?v=c1a76d0b"><img src="assets/light/pin-1.svg?v=ed1b3721" width="49%" alt="cubicle: Interactive 3D renderer for your terminal. " /></picture></a>
 <a href="https://github.com/nomadx3dg/echostar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-2.svg?v=0a5d8ebb"><img src="assets/light/pin-2.svg?v=afe6cef8" width="49%" alt="echostar: chess engine that learns how you play, then plays your style while staying correct." /></picture></a>
 
-<a href="https://github.com/nomadx3dg/bareboxn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-3.svg?v=8a0972fe"><img src="assets/light/pin-3.svg?v=54932e6f" width="49%" alt="bareboxn: A native rootless Linux and BSD OS emulator. " /></picture></a>
-<a href="https://github.com/nomadx3dg/breadwitness"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-4.svg?v=9545cf5c"><img src="assets/light/pin-4.svg?v=80d8d35a" width="49%" alt="breadwitness: An open-source, ML-powered visual investigation engine for image matching, recognition, OCR, and web-scale visual discovery." /></picture></a>
-
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-stack.svg?v=034fa282"><img src="assets/light/h-stack.svg?v=da1aef07" width="100%" alt="Stack" /></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg?v=33b3cf81"><img src="assets/light/stack.svg?v=db73e3f7" width="100%" alt="Languages and tools" /></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-latest.svg?v=514eed82"><img src="assets/light/h-latest.svg?v=d57115ad" width="100%" alt="Recent" /></picture>
 
-<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=66b1a2f3"><img src="assets/light/latest.svg?v=0ffcb914" width="100%" alt="Recent GitHub activity" /></picture></a>
+<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=4c27e4a2"><img src="assets/light/latest.svg?v=3884a65c" width="100%" alt="Recent GitHub activity" /></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-activity.svg?v=2367f981"><img src="assets/light/h-activity.svg?v=59a9d7ca" width="100%" alt="Activity" /></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=7a3447b0"><img src="assets/light/heatmap.svg?v=c092ba2b" width="100%" alt="Contribution activity, past year" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=75b5a8ab"><img src="assets/light/heatmap.svg?v=36eaa990" width="100%" alt="Contribution activity, past year" /></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/langs-wide.svg?v=6b21ca60"><img src="assets/light/langs-wide.svg?v=842f4268" width="100%" alt="Top languages" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/langs-wide.svg?v=7dbbdeb9"><img src="assets/light/langs-wide.svg?v=bdc1b50e" width="100%" alt="Top languages" /></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-wall.svg?v=4173e471"><img src="assets/light/h-wall.svg?v=249f8055" width="100%" alt="Pixel wall" /></picture>
 
