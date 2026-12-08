@@ -1,0 +1,63 @@
+{
+  "name": "Nomad",
+  "github_username": "nomadx3dg",
+  "tagline": "builder / wanderer / tinkerer",
+  "bio": "I'm Nomad, a student and a maker. I'm into philosophy, programming and drawing, and I want to invent things. I'm autistic, and I build small, slightly weird tools and half-finished experiments, usually late at night. If something annoys me enough, I'll build my own fix for it. Always up for teaming up on something fun.",
+  "status": {
+    "working_on": "something new, details soon",
+    "learning": "about this life",
+    "ask_me_about": "philosophy, programming, drawing",
+    "based_in": "Indonesia"
+  },
+  "links": {
+    "GitHub": "https://github.com/nomadx3dg",
+    "Email": "mailto:moqxcz@gmail.com",
+    "Website": "https://nomadx3dg.vercel.app",
+    "TikTok": "https://www.tiktok.com/@nomadx3dg"
+  },
+  "footer": "always on the move.",
+  "projects_source": {
+    "mode": "pinned",
+    "max": 4
+  },
+  "projects_fallback": [
+    {
+      "repo": "PROJECT_ONE",
+      "description": "a quick line on what it does and why I made it"
+    },
+    {
+      "repo": "PROJECT_TWO",
+      "description": "a quick line on what it does and why I made it"
+    },
+    {
+      "repo": "PROJECT_THREE",
+      "description": "a quick line on what it does and why I made it"
+    }
+  ],
+  "skills": {
+    "languages": [
+      ["C", "c"],
+      ["C++", "cplusplus"],
+      ["Rust", "rust"],
+      ["Go", "go"],
+      ["Python", "python"],
+      ["SQL", ""],
+      ["HTML", "html5"],
+      ["CSS", "css"],
+      ["JavaScript", "javascript"]
+    ],
+    "tools": [
+      ["React", "react"],
+      ["Vite", "vite"],
+      ["Linux", "linux"],
+      ["Git", "git"],
+      ["Neovim", "neovim"],
+      ["GitHub Actions", "githubactions"]
+    ]
+  },
+  "project_notes": {
+    "cubicle": "spin 3D scenes without leaving the shell",
+    "echostar": "a chess engine that studies you",
+    "bareboxn": "run Linux and BSD without root"
+  }
+}

@@ -30,11 +30,11 @@ p = json.loads((root / "profile.json").read_text())
 gh = p["github_username"]
 
 THEMES = {
-    "light": dict(bg="#f4efe6", ink="#1b1a17", muted="#6f6a5e", faint="#d9d2c3", accent="#b0001e"),
-    "dark": dict(bg="#171614", ink="#efe9dc", muted="#a09a8c", faint="#38352f", accent="#e8203a"),
+    "light": dict(bg="#FCFCFC", ink="#17171A", muted="#77777F", faint="#E9E8ED", accent="#6250B5"),
+    "dark": dict(bg="#111114", ink="#F1F0F5", muted="#A5A2AD", faint="#34323B", accent="#A99AEF"),
 }
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace"
-SH = 6        # hard shadow offset on cards
+SH = 0        # flat cards; no offset shadow
 FULL = 820    # full-width graphic
 HALF = 400    # half-width graphic (two per row)
 
@@ -76,15 +76,13 @@ def grain(t):
 
 
 def card(t, w, content_h, body, title="", shadow=SH):
-    """A card with a hard offset shadow. Body coordinates start at the card's top-left."""
-    h = content_h + shadow + 2
-    cw, ch = w - shadow - 2, content_h
-    inner = (f'<rect x="{1 + shadow}" y="{1 + shadow}" width="{cw}" height="{ch}" fill="{t["ink"]}"/>'
-             f'<rect x="1" y="1" width="{cw}" height="{ch}" fill="{t["bg"]}" stroke="{t["ink"]}" stroke-width="2"/>'
-             f'<rect x="1" y="1" width="{cw}" height="{ch}" filter="url(#g)"/>'
+    # Quiet editorial panel with a one-pixel border and no decorative shadow.
+    h = content_h + 2
+    cw, ch = w - 2, content_h
+    inner = (f'<rect x="1" y="1" width="{cw}" height="{ch}" '
+             f'fill="{t["bg"]}" stroke="{t["faint"]}" stroke-width="1"/>'
              f'<g transform="translate(1,1)">{body}</g>')
-    return svg(w, h, inner, title, grain(t))
-
+    return svg(w, h, inner, title)
 
 def dashed(t, x1, x2, y):
     return f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{t["faint"]}" stroke-width="1.5" stroke-dasharray="2 4"/>'
@@ -452,45 +450,29 @@ def button_svg(t, label):
 
 # ---------------- headings, tagline, divider, socials ----------------
 def heading_svg(t, num, title):
-    w, h = FULL, 48
-    n = len(title)
-    tw = n * 19
-    inner = (f'<rect x="2" y="6" width="36" height="36" fill="{t["accent"]}"/>'
-             + txt(t, 20, 31, f"{num:02d}", 16, t["bg"], 700, "middle")
-             + txt(t, 54, 33, title, 26, "ink", 700, extra=f'textLength="{tw}" lengthAdjust="spacing"')
-             + f'<line x1="{54 + tw + 16}" y1="24" x2="{w - 10}" y2="24" stroke="{t["ink"]}" stroke-width="2"/>'
-             + f'<rect x="{w - 12}" y="20" width="8" height="8" fill="{t["accent"]}"/>')
-    return svg(w, h, inner, title)
-
+    label = f"{num:02d}"
+    inner = (txt(t, 8, 30, label, 13, "accent", 700)
+             + txt(t, 54, 31, title, 23, "ink", 600)
+             + f'<line x1="250" y1="25" x2="{FULL - 10}" y2="25" '
+               f'stroke="{t["faint"]}" stroke-width="1"/>')
+    return svg(FULL, 48, inner, f"{label} — {title}")
 
 def tagline_svg(t, s):
-    w, h, fs = FULL, 56, 22
-    cw = 0.6 * fs
-    n = len(s)
-    tw = n * cw
+    w, h = FULL, 48
+    fs = 21
+    tw = len(s) * fs * 0.6
     x0 = (w - tw) / 2
-    vals = ";".join(f"{cw * k:.1f}" for k in range(n + 1))
-    keys = ";".join(f"{k / n:.3f}" for k in range(n + 1))
-    inner = (f'<clipPath id="c"><rect x="{x0:.1f}" y="0" height="{h}" width="0">'
-             f'<animate attributeName="width" dur="2.4s" begin="0.3s" fill="freeze" calcMode="discrete" values="{vals}" keyTimes="{keys}"/></rect></clipPath>'
-             + txt(t, f"{x0:.1f}", 36, s, fs, "ink", 400, extra=f'textLength="{tw:.1f}" lengthAdjust="spacing" clip-path="url(#c)"')
-             + f'<rect x="{x0 + tw + 4:.1f}" y="14" width="12" height="26" fill="{t["accent"]}">'
-               '<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>')
+    inner = (txt(t, f"{x0:.1f}", 31, s, fs, "ink", 400,
+                 extra=f'textLength="{tw:.1f}" lengthAdjust="spacing"')
+             + f'<rect x="{x0 + tw + 8:.1f}" y="15" width="5" height="20" fill="{t["accent"]}"/>')
     return svg(w, h, inner, s)
 
-
 def divider_svg(t):
-    rnd = random.Random(11)
-    w, h = FULL, 28
-
-    def wobble(x0, x1):
-        pts = [(x, 14 + rnd.uniform(-1.4, 1.4)) for x in range(x0, x1 + 1, 14)]
-        return "M" + " L".join(f"{x},{y:.1f}" for x, y in pts)
-    inner = (f'<path d="{wobble(10, 372)}" stroke="{t["ink"]}" stroke-width="2" fill="none" stroke-linecap="round"/>'
-             + "".join(f'<circle cx="{394 + i * 16}" cy="14" r="2.6" fill="{t["accent"]}"/>' for i in range(3))
-             + f'<path d="{wobble(448, 810)}" stroke="{t["ink"]}" stroke-width="2" fill="none" stroke-linecap="round"/>')
+    w, h = FULL, 20
+    inner = (f'<line x1="8" y1="10" x2="{w - 8}" y2="10" '
+             f'stroke="{t["faint"]}" stroke-width="1"/>'
+             f'<rect x="{w / 2 - 3}" y="7" width="6" height="6" fill="{t["accent"]}"/>')
     return svg(w, h, inner)
-
 
 def email_glyph(t):
     return (f'<g fill="none" stroke="{t["ink"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
@@ -580,23 +562,28 @@ def save_cache(c):
     f.write_text(json.dumps(c, indent=2, sort_keys=True) + "\n")
 
 
-SECTIONS = [("about", "ABOUT"), ("projects", "PROJECTS"), ("stack", "STACK"),
-            ("latest", "RECENT"), ("activity", "ACTIVITY"), ("wall", "PIXEL WALL"), ("contact", "CONTACT")]
+SECTIONS = [
+    ("about", "INTRO"),
+    ("projects", "SELECTED WORK"),
+    ("stack", "TOOLKIT"),
+    ("activity", "ACTIVITY"),
+    ("wall", "PIXEL WALL"),
+    ("contact", "ELSEWHERE"),
+]
 
 
 # ---------------- build ----------------
 def build(d):
     cache = load_cache()
-
     emit("tagline.svg", lambda t: tagline_svg(t, p["tagline"]))
     emit("divider.svg", divider_svg)
     for i, (slug, title) in enumerate(SECTIONS, 1):
         emit(f"h-{slug}.svg", lambda t, i=i, title=title: heading_svg(t, i, title))
     emit("status.svg", status_card)
-    emit("stack.svg", stack_card)
     st = canvas.load()
     emit("wall.svg", lambda t: wall_card(t, st))
     emit("paint-btn.svg", lambda t: button_svg(t, "PAINT A PIXEL"))
+
     show_stats = p.get("show_stats", False)
     if show_stats:
         emit("stats.svg", lambda t: stats_card(t, d), fresh=d["repos"] is not None)
@@ -606,82 +593,112 @@ def build(d):
     if d["calendar"]:
         emit("heatmap.svg", lambda t: heatmap_card(t, d))
     else:
-        EMITTED.add("heatmap.svg")  # keep the last good one
+        EMITTED.add("heatmap.svg")
     emit("latest.svg", lambda t: recent_card(t, d["events"]), fresh=d["events"] is not None)
 
-    # projects: live pins, else last good pins, else the fallback list from profile.json
+    # Curated projects stay first; live/cached pins fill any spare slots.
+    curated = p.get("projects", [])
+    curated_names = {item["repo"].lower() for item in curated}
     src = p.get("projects_source", {})
-    mx = src.get("max", 4)
     if d["pins"] and src.get("mode") == "pinned":
-        projects = d["pins"][:mx]
-        cache["pins"] = projects
+        dynamic = d["pins"][:src.get("max", 6)]
+        cache["pins"] = dynamic
         save_cache(cache)
     else:
-        projects = cache.get("pins") or p.get("projects_fallback", [])
-    projects = [r for r in projects if not r["repo"].startswith("PROJECT_")][:mx]
+        dynamic = cache.get("pins") or p.get("projects_fallback", [])
+    projects = list(curated)
+    projects.extend(item for item in dynamic if item["repo"].lower() not in curated_names)
+    projects = [r for r in projects if not r["repo"].startswith("PROJECT_")][:6]
 
     for tn in THEMES:
         for old in (root / "assets" / tn).glob("pin-*.svg"):
             old.unlink()
-    pins = []
+    project_images = []
     for i, r in enumerate(projects, 1):
         emit(f"pin-{i}.svg", lambda t, r=r: pin_card(t, r))
-        pins.append(pic(f"pin-{i}.svg", f'{r["repo"]}: {r["description"]}', "49%", f"https://github.com/{gh}/{r['repo']}"))
+        project_images.append(
+            pic(f"pin-{i}.svg", f'{r["repo"]}: {r["description"]}', "100%",
+                f"https://github.com/{gh}/{r['repo']}")
+        )
 
-    for tn in THEMES:
-        for old in (root / "assets" / tn).glob("social-*.svg"):
-            old.unlink()
-    socials = []
-    for name, url in p["links"].items():
-        emit(f"social-{social_slug(name)}.svg", lambda t, name=name: social_svg(t, name))
-        socials.append(pic(f"social-{social_slug(name)}.svg", name, str(social_width(name)), url))
+    links = p["links"]
+    labels = [
+        ("GitHub", "GitHub"),
+        ("Replicka", "Replicka"),
+        ("vigilante.web", "vigilante.web"),
+        ("TikTok", "TikTok"),
+        ("Email", "Email"),
+    ]
+    elsewhere = [f'[{label} ↗]({links[key]})' for key, label in labels if links.get(key)]
 
     def head(slug, title):
         return pic(f"h-{slug}.svg", title)
 
+    skills = p["skills"]
+    languages = " · ".join(item[0] for item in skills.get("languages", []))
+    tools = " · ".join(item[0] for item in skills.get("tools", []))
+
     parts = [
         '<div align="center">\n',
-        pic_png("logo", p["name"].upper(), 300),
+        pic_png("logo", p["name"].upper(), 240),
         "",
         pic("tagline.svg", p["tagline"]),
         "\n</div>\n",
         pic("divider.svg", ""),
         "",
-        head("about", "About"),
+        head("about", "01 — INTRO"),
         "",
         p["bio"],
         "",
-        pic("status.svg", "Status"),
+        pic("status.svg", "Current interests and working context"),
+        "",
+        head("projects", "02 — SELECTED WORK"),
         "",
     ]
-    if pins:
-        parts += [head("projects", "Projects"), ""]
-        for i in range(0, len(pins), 2):
-            parts += ["\n".join(pins[i:i + 2]), ""]
-    parts += [head("stack", "Stack"), "", pic("stack.svg", "Languages and tools"), "",
-              head("latest", "Recent"), "",
-              pic("latest.svg", "Recent GitHub activity", link=f"https://github.com/{gh}"), "",
-              head("activity", "Activity"), ""]
-    if (root / "assets" / "light" / "heatmap.svg").exists():
-        parts += [pic("heatmap.svg", "Contribution activity, past year"), ""]
-    if show_stats:
-        parts += ["\n".join([pic("stats.svg", "GitHub stats", "49%"), pic("langs.svg", "Top languages", "49%")]), ""]
-    else:
-        parts += [pic("langs-wide.svg", "Top languages"), ""]
+    parts += ["\n".join(project_images), ""]
     parts += [
-              head("wall", "Pixel wall"), "", pic("wall.svg", "Collaborative pixel wall, painted by visitors"), "",
-              '<div align="center">\n',
-              pic("paint-btn.svg", "Paint a pixel", "190", f"https://github.com/{gh}/{gh}/issues/new?template=paint.yml"),
-              "\n<sub>pick a spot and a colour, a bot paints it and redraws the wall.</sub>\n", "</div>", "",
-              head("contact", "Contact"), "", "\n".join(socials), "",
-              pic("divider.svg", ""), "", '<div align="center">\n',
-              pic_png("ascii", "", 200), "", f"<sub>{html.escape(p['footer'])}</sub>", "\n</div>", ""]
+        head("stack", "03 — TOOLKIT"),
+        "",
+        "**LANGUAGES**  `" + html.escape(languages) + "`",
+        "",
+        "**TOOLS & FRAMEWORKS**  `" + html.escape(tools) + "`",
+        "",
+        head("activity", "04 — ACTIVITY"),
+        "",
+        pic("latest.svg", "Recent public GitHub activity", link=f"https://github.com/{gh}"),
+        "",
+    ]
+    if (root / "assets" / "light" / "heatmap.svg").exists():
+        parts += [pic("heatmap.svg", "GitHub contribution activity over the past year"), ""]
+    parts += [
+        head("wall", "05 — PIXEL WALL"),
+        "",
+        pic("wall.svg", "Collaborative 32 by 16 pixel wall, painted by visitors"),
+        "",
+        '<div align="center">\n',
+        pic("paint-btn.svg", "Paint a pixel", "190",
+            f"https://github.com/{gh}/{gh}/issues/new?template=paint.yml"),
+        "\n<sub>choose a coordinate and colour; the wall updates through GitHub Actions.</sub>\n",
+        "</div>",
+        "",
+        head("contact", "06 — ELSEWHERE"),
+        "",
+        "  ·  ".join(elsewhere),
+        "",
+        pic("divider.svg", ""),
+        "",
+        '<div align="center">\n',
+        pic_png("ascii", "Nomad ASCII artwork", 160),
+        "",
+        f"<sub>{html.escape(p['footer'])}</sub>",
+        "\n</div>",
+        "",
+    ]
     (root / "README.md").write_text("\n".join(parts))
-    for tn in THEMES:  # drop graphics nothing generates any more
+    for tn in THEMES:
         for f in (root / "assets" / tn).glob("*.svg"):
             if f.name not in EMITTED:
                 f.unlink()
-
 
 def main():
     d = collect()
