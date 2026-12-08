@@ -1,61 +1,41 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/logo-dark.png"><img src="assets/img/logo-light.png" width="240" alt="NOMAD" /></picture>
+<img src="assets/banner.svg?v=5f8e5c9b" width="100%" alt="Welcome to Nomad’s GitHub. A monochrome night landscape of layered mountain ridges under a pale moon, with a lone traveller carrying a small violet lantern." />
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/tagline.svg?v=2f900ff4"><img src="assets/light/tagline.svg?v=4437c239" width="100%" alt="builder / wanderer / tinkerer" /></picture>
-
-</div>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/divider.svg?v=ebcb543a"><img src="assets/light/divider.svg?v=cbb079ef" width="100%" alt="" /></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-about.svg?v=34da116e"><img src="assets/light/h-about.svg?v=f65e273b" width="100%" alt="01 — INTRO" /></picture>
-
-I'm Nomad, a student and maker into philosophy, programming, and drawing. I build small, slightly weird tools and experiments, usually late at night. If something annoys me enough, I'll try building my own fix.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/status.svg?v=5f0d31bf"><img src="assets/light/status.svg?v=07612b85" width="100%" alt="Current interests and working context" /></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-projects.svg?v=7c92ae47"><img src="assets/light/h-projects.svg?v=d2a90a04" width="100%" alt="02 — SELECTED WORK" /></picture>
-
-<a href="https://github.com/nomadx3dg/cubicle"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-1.svg?v=dcc85493"><img src="assets/light/pin-1.svg?v=cbc6d115" width="100%" alt="cubicle: An interactive 3D renderer for terminals: spinning models, ASCII and colour output, with an optional GPU backend." /></picture></a>
-<a href="https://github.com/nomadx3dg/echostar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-2.svg?v=44772390"><img src="assets/light/pin-2.svg?v=bde2fdff" width="100%" alt="echostar: A chess engine that learns a player&#x27;s style, then chooses among moves kept near Stockfish&#x27;s best line. Experimental prototype." /></picture></a>
-<a href="https://github.com/nomadx3dg/Unprompted-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-3.svg?v=23ff8135"><img src="assets/light/pin-3.svg?v=464062ce" width="100%" alt="Unprompted-AI: A compact byte-level language model trained from random weights on local English, Indonesian and Python text." /></picture></a>
-<a href="https://github.com/nomadx3dg/replicka"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-4.svg?v=3e03f7fb"><img src="assets/light/pin-4.svg?v=bf73df78" width="100%" alt="replicka: A minimal static portfolio with live GitHub data, configurable themes and an interactive pixel wall." /></picture></a>
-<a href="https://github.com/nomadx3dg/vigilante.web"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/pin-5.svg?v=0eef2cd5"><img src="assets/light/pin-5.svg?v=33fb2e7e" width="100%" alt="vigilante.web: An experimental React and Vite personal site with a music player, live GitHub activity and playful interactions." /></picture></a>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-stack.svg?v=fbe3aafb"><img src="assets/light/h-stack.svg?v=259c1668" width="100%" alt="03 — TOOLKIT" /></picture>
-
-**LANGUAGES**  `C · C++ · Rust · Go · Python · SQL · HTML · CSS · JavaScript`
-
-**TOOLS & FRAMEWORKS**  `React · Vite · Linux · Git · Neovim · GitHub Actions`
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-activity.svg?v=9189d259"><img src="assets/light/h-activity.svg?v=9371e24c" width="100%" alt="04 — ACTIVITY" /></picture>
-
-<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=c2a17311"><img src="assets/light/latest.svg?v=67960dbc" width="100%" alt="Recent public GitHub activity" /></picture></a>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=81ef4f0d"><img src="assets/light/heatmap.svg?v=b66cacff" width="100%" alt="GitHub contribution activity over the past year" /></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-wall.svg?v=21d693e9"><img src="assets/light/h-wall.svg?v=a1911cca" width="100%" alt="05 — PIXEL WALL" /></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/wall.svg?v=0a82dab9"><img src="assets/light/wall.svg?v=536a63cc" width="100%" alt="Collaborative 32 by 16 pixel wall, painted by visitors" /></picture>
-
-<div align="center">
-
-<a href="https://github.com/nomadx3dg/nomadx3dg/issues/new?template=paint.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/paint-btn.svg?v=7769fab1"><img src="assets/light/paint-btn.svg?v=9dd81d40" width="190" alt="Paint a pixel" /></picture></a>
-
-<sub>choose a coordinate and colour; the wall updates through GitHub Actions.</sub>
+<a href="https://github.com/nomadx3dg"><img src="assets/social-github.svg?v=8ff3fa64" height="36" alt="GitHub" /></a>&nbsp;<a href="https://nomadx3dg.github.io/replicka/"><img src="assets/social-replicka.svg?v=ec2f9b53" height="36" alt="Replicka" /></a>&nbsp;<a href="https://nomadx3dg.vercel.app/"><img src="assets/social-vigilanteweb.svg?v=9289cdcf" height="36" alt="vigilante.web" /></a>&nbsp;<a href="https://www.tiktok.com/@nomadx3dg"><img src="assets/social-tiktok.svg?v=e1d657ca" height="36" alt="TikTok" /></a>&nbsp;<a href="mailto:moqxcz@gmail.com"><img src="assets/social-email.svg?v=d1de4718" height="36" alt="Email" /></a>
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-contact.svg?v=8a887d85"><img src="assets/light/h-contact.svg?v=975e819d" width="100%" alt="06 — ELSEWHERE" /></picture>
+<img src="assets/heading-1.svg?v=7de5067d" width="100%" alt="About me" />
 
-[GitHub ↗](https://github.com/nomadx3dg)  ·  [Replicka ↗](https://nomadx3dg.github.io/replicka/)  ·  [vigilante.web ↗](https://nomadx3dg.vercel.app/)  ·  [TikTok ↗](https://www.tiktok.com/@nomadx3dg)  ·  [Email ↗](mailto:moqxcz@gmail.com)
+<img src="assets/about.svg?v=2705da98" width="100%" alt="I make small, slightly weird tools and half-finished experiments. I&#x27;m Nomad (nomadx3dg), a student and maker from Indonesia. I&#x27;m into philosophy, programming and drawing, and I want to invent things. I usually build late at night, and when something annoys me enough I try to make my own fix. working on: something new, details soon; learning: about this life; ask me about: philosophy, programming, drawing; based in: indonesia." />
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/divider.svg?v=ebcb543a"><img src="assets/light/divider.svg?v=cbb079ef" width="100%" alt="" /></picture>
+<img src="assets/heading-2.svg?v=0ce336cc" width="100%" alt="Technologies" />
+
+<img src="assets/technologies.svg?v=7bc47c06" width="100%" alt="Languages: C, C++, Rust, Go, Python, SQL, HTML, CSS, JavaScript, Tools: React, Vite, Linux, Git, Neovim, GitHub Actions" />
+
+<img src="assets/heading-3.svg?v=de1b276c" width="100%" alt="Selected projects" />
+
+<a href="https://github.com/nomadx3dg/cubicle"><img src="assets/project-1.svg?v=e48ed551" width="100%" alt="cubicle — terminal-native 3D rendering. An interactive 3D renderer for terminals: spinning models, ASCII and colour output, with an optional GPU backend. (rust, ★ 0, pushed 2026-11-10)" /></a>
+
+<a href="https://github.com/nomadx3dg/echostar"><img src="assets/project-2.svg?v=61644a03" width="100%" alt="echostar — style-aware chess engine · experimental. A chess engine that learns a player&#x27;s style, then chooses among moves kept near Stockfish&#x27;s best line. Experimental prototype. (python, ★ 0, pushed 2026-12-07)" /></a>
+
+<a href="https://github.com/nomadx3dg/Unprompted-AI"><img src="assets/project-3.svg?v=748211b8" width="100%" alt="Unprompted-AI — byte-level language model · experimental. A compact byte-level language model trained from random weights on local English, Indonesian and Python text. (python, ★ 0, pushed 2026-12-06)" /></a>
+
+<a href="https://github.com/nomadx3dg/replicka"><img src="assets/project-4.svg?v=6e209bef" width="100%" alt="replicka — portfolio · the primary visual reference. A minimal static portfolio with live GitHub data and configurable themes. (css, ★ 0, pushed 2026-12-07)" /></a>
+
+<a href="https://github.com/nomadx3dg/vigilante.web"><img src="assets/project-5.svg?v=85f293a4" width="100%" alt="vigilante.web — the experimental personal site. An experimental React and Vite personal site with a music player, live GitHub activity and playful interactions. (javascript, ★ 0, pushed 2026-11-22)" /></a>
+
+<img src="assets/heading-4.svg?v=e80742f3" width="100%" alt="GitHub statistics" />
+
+<img src="assets/stats.svg?v=5b15ed9c" width="100%" alt="Public GitHub statistics — repositories: 6, stars: 0, public commits: 77, pull requests: 2, issues: 0." />
+
+<img src="assets/heatmap.svg?v=96492ec2" width="100%" alt="Contribution heatmap for the past year: 149 contributions, longest streak 4 days." />
+
+<img src="assets/footer.svg?v=5887ecd7" width="100%" alt="always on the move." />
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/ascii-dark.png"><img src="assets/img/ascii-light.png" width="160" alt="Nomad ASCII artwork" /></picture>
-
-<sub>always on the move.</sub>
+<sub><a href="https://github.com/nomadx3dg">github</a> · <a href="https://nomadx3dg.github.io/replicka/">replicka</a> · <a href="https://nomadx3dg.vercel.app/">vigilante.web</a> · <a href="https://www.tiktok.com/@nomadx3dg">tiktok</a> · <a href="mailto:moqxcz@gmail.com">email</a></sub>
 
 </div>

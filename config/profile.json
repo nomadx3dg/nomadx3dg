@@ -1,0 +1,114 @@
+{
+  "name": "Nomad",
+  "github_username": "nomadx3dg",
+  "tagline": "builder / wanderer / tinkerer",
+  "lead": "I make small, slightly weird tools and half-finished experiments.",
+  "bio": "I'm Nomad (nomadx3dg), a student and maker from Indonesia. I'm into philosophy, programming and drawing, and I want to invent things. I usually build late at night, and when something annoys me enough I try to make my own fix.",
+  "status": {
+    "working_on": "something new, details soon",
+    "learning": "about this life",
+    "ask_me_about": "philosophy, programming, drawing",
+    "based_in": "Indonesia"
+  },
+  "links": {
+    "GitHub": "https://github.com/nomadx3dg",
+    "Replicka": "https://nomadx3dg.github.io/replicka/",
+    "vigilante.web": "https://nomadx3dg.vercel.app/",
+    "TikTok": "https://www.tiktok.com/@nomadx3dg",
+    "Email": "mailto:moqxcz@gmail.com"
+  },
+  "skills": {
+    "languages": [
+      [
+        "C",
+        "c"
+      ],
+      [
+        "C++",
+        "cplusplus"
+      ],
+      [
+        "Rust",
+        "rust"
+      ],
+      [
+        "Go",
+        "go"
+      ],
+      [
+        "Python",
+        "python"
+      ],
+      [
+        "SQL",
+        ""
+      ],
+      [
+        "HTML",
+        "html5"
+      ],
+      [
+        "CSS",
+        "css"
+      ],
+      [
+        "JavaScript",
+        "javascript"
+      ]
+    ],
+    "tools": [
+      [
+        "React",
+        "react"
+      ],
+      [
+        "Vite",
+        "vite"
+      ],
+      [
+        "Linux",
+        "linux"
+      ],
+      [
+        "Git",
+        "git"
+      ],
+      [
+        "Neovim",
+        "neovim"
+      ],
+      [
+        "GitHub Actions",
+        "githubactions"
+      ]
+    ]
+  },
+  "projects": [
+    {
+      "repo": "cubicle",
+      "description": "An interactive 3D renderer for terminals: spinning models, ASCII and colour output, with an optional GPU backend.",
+      "kicker": "terminal-native 3D rendering"
+    },
+    {
+      "repo": "echostar",
+      "description": "A chess engine that learns a player's style, then chooses among moves kept near Stockfish's best line. Experimental prototype.",
+      "kicker": "style-aware chess engine · experimental"
+    },
+    {
+      "repo": "Unprompted-AI",
+      "description": "A compact byte-level language model trained from random weights on local English, Indonesian and Python text.",
+      "kicker": "byte-level language model · experimental"
+    },
+    {
+      "repo": "replicka",
+      "description": "A minimal static portfolio with live GitHub data and configurable themes.",
+      "kicker": "portfolio · the primary visual reference"
+    },
+    {
+      "repo": "vigilante.web",
+      "description": "An experimental React and Vite personal site with a music player, live GitHub activity and playful interactions.",
+      "kicker": "the experimental personal site"
+    }
+  ],
+  "footer": "always on the move."
+}
