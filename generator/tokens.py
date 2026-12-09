@@ -4,16 +4,17 @@ W = 830          # width of every full-width graphic (GitHub's README column is 
 PAD = 32         # inner padding of panels
 
 C = {
-    "bg": "#09090c",       # near-black page
-    "panel": "#121218",    # panel fill, a step above the page
-    "raised": "#18181f",   # badges, plates
-    "line": "#2e2d38",     # borders
-    "soft": "#1e1d27",     # hairlines inside panels
+    "bg": "#08080a",       # near-black page
+    "panel": "#121215",    # panel fill, a step above the page
+    "raised": "#18181c",   # badges, plates
+    "line": "#2d2d33",     # borders
+    "soft": "#1e1e23",     # hairlines inside panels
     "ink": "#f0edf7",      # soft white
     "muted": "#9996a6",    # secondary text
     "dim": "#656270",      # tertiary text
-    "accent": "#a99aff",   # Replicka violet, used sparingly
-    "deep": "#5a4fb0",     # deeper violet for quiet details
+    "accent": "#dcdae3",   # silver
+    "deep": "#6c6a76",     # mid gray for quiet details
+    "lav": "#a9a4c2",      # very subtle lavender, used only in the hero
 }
 
 # Graphics render inside <img>, so only system fonts are available.
@@ -25,4 +26,4 @@ FONTS = {
 # Average advance width in em, used to wrap and centre text without a font engine.
 ADV = {"serif": 0.52, "sans": 0.54, "mono": 0.61}
 
-HEAT = ["#1b1a22", "#2d2a4a", "#473f83", "#7a6bd6", C["accent"]]
+HEAT = ["#1b1b20", "#2b2a31", "#47454f", "#7c7a86", C["accent"]]

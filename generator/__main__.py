@@ -76,7 +76,7 @@ def main():
     # --- README
     L = ['<div align="center">', "",
          img("banner.svg", "Welcome to Nomad\u2019s GitHub. A monochrome night landscape of layered mountain ridges "
-             "under a pale moon, with a lone traveller carrying a small violet lantern.", width="100%"), "",
+             "under a pale moon, with a lone traveller carrying a small pale lantern.", width="100%"), "",
          "&nbsp;".join(f'<a href="{html.escape(url, quote=True)}">{img(f"social-{slug}.svg", label, height="36")}</a>'
                        for label, slug, url in socials), "", "</div>", ""]
     L += [img("heading-1.svg", SECTIONS[0], width="100%"), "", img("about.svg", about_alt, width="100%"), "",
@@ -87,10 +87,7 @@ def main():
               f'{img(f"project-{i}.svg", alt, width="100%")}</a>', ""]
     L += [img("heading-4.svg", SECTIONS[3], width="100%"), "", img("stats.svg", stats_alt, width="100%"), "",
           img("heatmap.svg", heat_alt, width="100%"), "",
-          img("footer.svg", p["footer"], width="100%"), "",
-          '<div align="center">', "",
-          "<sub>" + " \u00b7 ".join(f"<a href=\"{html.escape(u, quote=True)}\">{html.escape(l.lower())}</a>"
-                                    for l, _, u in socials) + "</sub>", "", "</div>", ""]
+          img("footer.svg", p["footer"], width="100%"), ""]
     (ROOT / "README.md").write_text("\n".join(L), encoding="utf-8")
     ok = all(snap["stats"].get(k) is not None for k in ("repos", "stars", "commits", "prs", "issues"))
     print("built", len(emitted), "graphics |", "stats complete" if ok else "stats partly unavailable",

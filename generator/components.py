@@ -30,16 +30,16 @@ def _ridge(rng, base, amp, big=120, small=28):
 def banner(p):
     h = 320
     rng = random.Random(77)
-    layers = [(196, 30, "#2a2836", "#6f66a8"), (212, 32, "#222030", "#5a5290"), (232, 28, "#1a1824", "#463f78"),
-              (254, 22, "#121119", "#383266"), (274, 16, "#0c0b11", "#2c2752"), (296, 10, "#060609", "#211d3e")]
+    layers = [(196, 30, "#2b2a30", "#7d7b88"), (212, 32, "#232227", "#66646f"), (232, 28, "#1b1a1f", "#4f4d58"),
+              (254, 22, "#131316", "#403e48"), (274, 16, "#0c0c0e", "#302f37"), (296, 10, "#060607", "#25242a")]
     defs = (
         '<defs>'
-        '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050508"/>'
-        '<stop offset=".55" stop-color="#14131c"/><stop offset=".78" stop-color="#2a2150"/><stop offset="1" stop-color="#17142a"/></linearGradient>'
-        '<radialGradient id="halo"><stop offset="0" stop-color="#cfc6ff" stop-opacity=".22"/><stop offset="1" stop-color="#cfc6ff" stop-opacity="0"/></radialGradient>'
-        '<linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f5fd0" stop-opacity="0"/>'
-        '<stop offset=".5" stop-color="#6f5fd0" stop-opacity=".22"/><stop offset="1" stop-color="#6f5fd0" stop-opacity="0"/></linearGradient>'
-        '<radialGradient id="lamp"><stop offset="0" stop-color="#cfc6ff"/><stop offset="1" stop-color="#a99aff" stop-opacity="0"/></radialGradient>'
+        '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040405"/>'
+        '<stop offset=".55" stop-color="#131316"/><stop offset=".78" stop-color="#2b2a31"/><stop offset="1" stop-color="#18171c"/></linearGradient>'
+        '<radialGradient id="halo"><stop offset="0" stop-color="#e4e2ea" stop-opacity=".2"/><stop offset="1" stop-color="#e4e2ea" stop-opacity="0"/></radialGradient>'
+        '<linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a98a6" stop-opacity="0"/>'
+        '<stop offset=".5" stop-color="#9a98a6" stop-opacity=".16"/><stop offset="1" stop-color="#9a98a6" stop-opacity="0"/></linearGradient>'
+        '<radialGradient id="lamp"><stop offset="0" stop-color="#e4e0f2"/><stop offset="1" stop-color="#a9a4c2" stop-opacity="0"/></radialGradient>'
         '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" '
         'numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/></filter>'
         '</defs>')
@@ -47,8 +47,8 @@ def banner(p):
     b += "".join(circle(rng.uniform(8, W - 8), rng.uniform(8, 170), rng.choice((.6, .8, 1.1)), "#ffffff",
                         opacity=round(rng.uniform(.12, .5), 2)) for _ in range(85))
     mx, my = 752, 66
-    b += circle(mx, my, 70, "url(#halo)") + circle(mx, my, 15, "#ece8ff", opacity=.95) + circle(mx + 5, my - 2, 12, "#14131c", opacity=.12)
-    b += circle(mx, my, 27, "none", "accent", .8, "2 4", .55)
+    b += circle(mx, my, 70, "url(#halo)") + circle(mx, my, 15, "#efedf3", opacity=.95) + circle(mx + 5, my - 2, 12, "#131316", opacity=.12)
+    b += circle(mx, my, 27, "none", "muted", .8, "2 4", .5)
     figure_x = 168
     for i, (base, amp, fill, rim) in enumerate(layers):
         y_at = _ridge(rng, base, amp)
@@ -57,7 +57,7 @@ def banner(p):
         b += f'<path d="M0,{ys[0][1]} ' + " ".join(f"L{x},{y}" for x, y in ys[1:]) + f'" fill="none" stroke="{rim}" stroke-opacity=".5" stroke-width="1"/>'
         if i == 0:   # distant lights on the far ridge
             for lx in (96, 232, 410, 548, 603, 790):
-                b += circle(lx, round(y_at(lx)) + 3, 1.1, "#ece8ff", opacity=.85)
+                b += circle(lx, round(y_at(lx)) + 3, 1.1, "#efedf3", opacity=.85)
         if i == 1:
             b += f'<rect y="{base + 4}" width="{W}" height="54" fill="url(#fog)"/>'
         if i == 3:
@@ -65,11 +65,11 @@ def banner(p):
             b += (f'<circle cx="{figure_x + 7}" cy="{gy - 21}" r="12" fill="url(#lamp)" opacity=".55"/>'
                   f'<g transform="translate({figure_x},{gy})" fill="#040406" stroke="#040406"><circle cx="0" cy="-17" r="2.4" stroke="none"/>'
                   '<path d="M-3.4 0L-2.4-13h4.8L3.4 0z" stroke="none"/><path d="M7-21V1" stroke-width="1.1"/><path d="M-2 -11L5-12" stroke-width="1.1"/></g>'
-                  f'<circle cx="{figure_x + 7}" cy="{gy - 21}" r="2.1" fill="{C["accent"]}"/>')
+                  f'<circle cx="{figure_x + 7}" cy="{gy - 21}" r="2.1" fill="{C["lav"]}"/>')
     b += (f'<text x="{W / 2}" y="132" font-family="{FONTS["serif"]}" font-size="50" fill="{C["ink"]}" text-anchor="middle" '
-          f'letter-spacing=".5">Welcome to <tspan font-style="italic" fill="{C["accent"]}">Nomad\u2019s</tspan> GitHub</text>')
-    b += text(W / 2, 166, p["tagline"], 13, "muted", "mono", anchor="middle", spacing=3) + line(W / 2 - 22, 184, W / 2 + 22, 184, "accent", 1, opacity=.7)
-    b += text(PAD, 44, "</>", 15, "accent", "mono")
+          f'letter-spacing=".5">Welcome to <tspan font-style="italic" fill="#c9c6d6">Nomad\u2019s</tspan> GitHub</text>')
+    b += text(W / 2, 166, p["tagline"], 13, "muted", "mono", anchor="middle", spacing=3) + line(W / 2 - 22, 184, W / 2 + 22, 184, "lav", 1, opacity=.7)
+    b += text(PAD, 44, "</>", 15, "muted", "mono")
     b += text(PAD, h - 16, "field journal / vol. 01", 10.5, "dim", "mono", spacing=1.2)
     b += text(W - PAD, h - 16, p["github_username"], 10.5, "dim", "mono", anchor="end", spacing=1.2)
     for x in range(PAD + 150, W - PAD - 150, 25):
@@ -78,8 +78,8 @@ def banner(p):
         b += path(f"M{x + 10 * dx},{y}H{x}V{y + 10 * dy}", "none", "muted", 1, .4)
     b += f'<rect width="{W}" height="{h}" filter="url(#grain)"/>' + rect(.5, .5, W - 1, h - 1, "none", "line")
     return doc(W, h, b, "Welcome to Nomad\u2019s GitHub",
-               "A night landscape in layered ridgelines under a pale moon, with a violet horizon glow, a few distant lights, "
-               "faint stars, and a lone traveller carrying a small violet lantern.", defs)
+               "A night landscape in layered ridgelines under a pale moon, with a faint horizon glow, a few distant lights, "
+               "faint stars, and a lone traveller carrying a small pale lantern.", defs)
 
 
 # ---------------------------------------------------------------- headings
@@ -90,7 +90,7 @@ def heading(idx, title):
     h, cy = 52, 26
     tw = measure(title, 24, "serif") + 8
     note = NOTES[idx - 1] if idx <= len(NOTES) else ""
-    b = text(2, cy + 4, f"\u2116 {idx:02d}", 11.5, "accent", "mono", spacing=1.2)
+    b = text(2, cy + 4, f"\u2116 {idx:02d}", 11.5, "muted", "mono", spacing=1.2)
     b += line(52, cy, W / 2 - tw / 2 - 22, cy) + line(W / 2 + tw / 2 + 22, cy, W - 52 - len(note) * 7, cy)
     b += rect(W / 2 - tw / 2 - 26, cy - 3, 6, 6, "accent") + rect(W / 2 + tw / 2 + 20, cy - 3, 6, 6, "none", "muted")
     b += text(W / 2, cy + 8, title, 24, "ink", "serif", anchor="middle")
@@ -160,7 +160,7 @@ def about(p):
     for ln in lead:
         spans = ""
         for word in ln.split():
-            fill = f' fill="{C["accent"]}" font-style="italic"' if word == "weird" else ""
+            fill = f' fill="{C["lav"]}" font-style="italic"' if word == "weird" else ""
             spans += f"<tspan{fill}>{word}</tspan> "
         b += f'<text x="{PAD}" y="{y}" font-family="{FONTS["serif"]}" font-size="30" fill="{C["ink"]}" letter-spacing="-.2">{spans.strip()}</text>'
         y += 38
@@ -246,7 +246,7 @@ def project(i, p, meta):
         bits.append(f"pushed {meta['pushed']}")
     if bits:
         b += circle(tx + 3, h - 30, 2.6, "accent") + text(tx + 14, h - 26, "  \u00b7  ".join(bits), 11.5, "dim", "mono")
-    tint = (("#1a1730", "#121218"), ("#16161d", "#121218"), ("#171526", "#121218"), ("#18181f", "#121218"), ("#1a1830", "#121218"))[(i - 1) % 5]
+    tint = (("#1b1b20", "#121215"), ("#18181c", "#121215"))[(i - 1) % 2]
     gd = f'<linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{tint[0]}"/><stop offset="1" stop-color="{tint[1]}"/></linearGradient>'
     b += f'<rect x="{px + .5}" y="24.5" width="{pw - 1}" height="{ph - 1}" fill="url(#pt)" stroke="{C["line"]}"/>'
     b += f'<g transform="translate({px},24)">{motif(p["repo"], pw, ph)}</g>'
@@ -328,9 +328,8 @@ def heatmap(calendar):
 
 # ---------------------------------------------------------------- footer
 def footer(p):
-    h = 112
+    h = 98
     b = rect(0, 0, W, h, "bg") + line(0, 22, W / 2 - 14, 22, "line") + line(W / 2 + 14, 22, W, 22, "line")
     b += path(f"M{W / 2},15L{W / 2 + 7},22L{W / 2},29L{W / 2 - 7},22Z", "none", "accent", 1.2)
     b += text(W / 2, 72, p["footer"], 28, "ink", "serif", anchor="middle", italic=True)
-    b += text(W / 2, 96, f"{p['github_username']}  \u00b7  end of entry", 10.5, "dim", "mono", anchor="middle", spacing=1.4)
     return doc(W, h, b, p["footer"])
