@@ -30,9 +30,9 @@ I'm Nomad, a student and maker into philosophy, programming, and drawing. I buil
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-activity.svg?v=9189d259"><img src="assets/light/h-activity.svg?v=9371e24c" width="100%" alt="04 — ACTIVITY" /></picture>
 
-<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=7577ae5b"><img src="assets/light/latest.svg?v=84aa3815" width="100%" alt="Recent public GitHub activity" /></picture></a>
+<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=888034a7"><img src="assets/light/latest.svg?v=f039e3cb" width="100%" alt="Recent public GitHub activity" /></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=5e61f4b5"><img src="assets/light/heatmap.svg?v=a0e23490" width="100%" alt="GitHub contribution activity over the past year" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=98ccb5a1"><img src="assets/light/heatmap.svg?v=49a8bcd4" width="100%" alt="GitHub contribution activity over the past year" /></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-wall.svg?v=21d693e9"><img src="assets/light/h-wall.svg?v=a1911cca" width="100%" alt="05 — PIXEL WALL" /></picture>
 
