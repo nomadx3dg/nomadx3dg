@@ -34,12 +34,13 @@ def wrap(s, width, size, font="sans"):
 
 def mixc(a, b, k):
     """Blend hex colour a toward b."""
-    pa, pb = [int(a.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)], [int(b.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    pa = [int(a.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    pb = [int(b.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
     return "#" + "".join(f"{round(x + (y - x) * k):02x}" for x, y in zip(pa, pb))
 
 
 def text(x, y, s, size=14, fill="ink", font="sans", weight=400, anchor="start",
-         italic=False, spacing=0, opacity=None, stroke=None, sw=1):
+         italic=False, spacing=0, opacity=None):
     a = (f'x="{n(x)}" y="{n(y)}" font-family="{FONTS[font]}" font-size="{n(size)}" fill="{col(fill)}"')
     if weight != 400:
         a += f' font-weight="{weight}"'
@@ -49,8 +50,6 @@ def text(x, y, s, size=14, fill="ink", font="sans", weight=400, anchor="start",
         a += ' font-style="italic"'
     if spacing:
         a += f' letter-spacing="{n(spacing)}"'
-    if stroke:
-        a += f' stroke="{col(stroke)}" stroke-width="{n(sw)}" stroke-linejoin="round"'
     if opacity is not None:
         a += f' opacity="{opacity}"'
     return f"<text {a}>{escape(str(s))}</text>"
@@ -108,6 +107,10 @@ def doc(w, h, body, title, desc="", defs=""):
             f'role="img" aria-labelledby="{ids}"><title id="t">{escape(title)}</title>{d}{defs}{body}</svg>')
 
 
+DOTS = ('<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#ffffff" opacity=".07"/></pattern>')
+
+
 def panel(w, h, body, title, desc="", defs=""):
-    frame = rect(0.5, 0.5, w - 1, h - 1, "panel", "line")
-    return doc(w, h, frame + body, title, desc, defs)
+    """Bordered panel with a very faint dot texture."""
+    frame = rect(0.5, 0.5, w - 1, h - 1, "panel", "line") + f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" fill="url(#dots)"/>'
+    return doc(w, h, frame + body, title, desc, f"<defs>{DOTS}</defs>" + defs)

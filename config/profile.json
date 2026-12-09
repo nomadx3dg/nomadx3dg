@@ -103,32 +103,27 @@
     {
       "repo": "cubicle",
       "description": "An interactive 3D renderer for terminals: spinning models, ASCII and colour output, with an optional GPU backend.",
-      "kicker": "terminal-native 3D rendering",
-      "layout": "feature"
+      "kicker": "terminal-native 3D rendering"
     },
     {
       "repo": "echostar",
       "description": "A chess engine that learns a player's style, then chooses among moves kept near Stockfish's best line. Experimental prototype.",
-      "kicker": "style-aware chess engine · experimental",
-      "layout": "half"
+      "kicker": "style-aware chess engine · experimental"
     },
     {
       "repo": "Unprompted-AI",
       "description": "A compact byte-level language model trained from random weights on local English, Indonesian and Python text.",
-      "kicker": "byte-level language model · experimental",
-      "layout": "half"
+      "kicker": "byte-level language model · experimental"
     },
     {
       "repo": "replicka",
       "description": "A minimal static portfolio with live GitHub data and configurable themes.",
-      "kicker": "portfolio · the primary visual reference",
-      "layout": "wide"
+      "kicker": "portfolio · the primary visual reference"
     },
     {
       "repo": "vigilante.web",
       "description": "An experimental React and Vite personal site with a music player, live GitHub activity and playful interactions.",
-      "kicker": "the experimental personal site",
-      "layout": "narrow"
+      "kicker": "the experimental personal site"
     }
   ],
   "footer": "always on the move."
