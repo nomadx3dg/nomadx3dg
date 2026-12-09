@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from . import components as c
+from . import hero, projects as pj
 from .github import refresh
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,14 +43,14 @@ def main():
         emitted[name] = None
 
     # --- graphics
-    banner_svg = c.banner(p)
+    banner_svg = hero.banner(p)
     add("banner.svg", banner_svg)
     for i, title in enumerate(SECTIONS, 1):
-        add(f"heading-{i}.svg", c.heading(i, title))
+        add(f"heading-{i}.svg", c.heading(i, title, len(SECTIONS)))
     socials = []
-    for label in SOCIAL_ORDER:
+    for k, label in enumerate(SOCIAL_ORDER):
         if p["links"].get(label):
-            _, svg = c.social(label)
+            _, svg = c.social(label, k)
             slug = "".join(ch for ch in label.lower() if ch.isalnum())
             add(f"social-{slug}.svg", svg)
             socials.append((label, slug, p["links"][label]))
@@ -60,9 +61,9 @@ def main():
     projects = []
     for i, proj in enumerate(p["projects"], 1):
         meta = next((v for k, v in snap["repos"].items() if k.lower() == proj["repo"].lower()), {})
-        svg, alt = c.project(i, proj, meta)
+        svg, alt = pj.card(i, proj, meta)
         add(f"project-{i}.svg", svg)
-        projects.append((i, proj["repo"], alt))
+        projects.append((i, proj["repo"], alt, proj.get("layout", "half")))
     stats_svg, stats_alt = c.stats(snap["stats"])
     add("stats.svg", stats_svg)
     heat_svg, heat_alt = c.heatmap(snap["calendar"])
@@ -82,9 +83,20 @@ def main():
     L += [img("heading-1.svg", SECTIONS[0], width="100%"), "", img("about.svg", about_alt, width="100%"), "",
           img("heading-2.svg", SECTIONS[1], width="100%"), "", img("technologies.svg", tech_alt, width="100%"), "",
           img("heading-3.svg", SECTIONS[2], width="100%"), ""]
-    for i, repo, alt in projects:
-        L += [f'<a href="https://github.com/{user}/{html.escape(repo, quote=True)}">'
-              f'{img(f"project-{i}.svg", alt, width="100%")}</a>', ""]
+    rows, row, used = [], [], 0.0
+    for item in projects:                              # pack projects into rows by layout width
+        pct = pj.WIDTH_PCT[item[3]]
+        if row and used + pct > 99.5:
+            rows.append(row)
+            row, used = [], 0.0
+        row.append(item)
+        used += pct
+    if row:
+        rows.append(row)
+    for row in rows:
+        cells = [f'<a href="https://github.com/{user}/{html.escape(repo, quote=True)}">'
+                 f'{img(f"project-{i}.svg", alt, width=f"{pj.WIDTH_PCT[role]}%")}</a>' for i, repo, alt, role in row]
+        L += [" ".join(cells), ""]
     L += [img("heading-4.svg", SECTIONS[3], width="100%"), "", img("stats.svg", stats_alt, width="100%"), "",
           img("heatmap.svg", heat_alt, width="100%"), "",
           img("footer.svg", p["footer"], width="100%"), "",

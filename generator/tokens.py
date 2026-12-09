@@ -4,15 +4,18 @@ W = 830          # width of every full-width graphic (GitHub's README column is 
 PAD = 32         # inner padding of panels
 
 C = {
-    "bg": "#0d0d10",       # near-black page
-    "panel": "#101014",    # panel fill
-    "raised": "#16161b",   # badges, plates
-    "line": "#2a2931",     # borders
-    "soft": "#1c1b21",     # hairlines inside panels
-    "ink": "#ece9f1",      # soft white
-    "muted": "#8d8a97",    # secondary text
-    "dim": "#5d5b66",      # tertiary text
-    "accent": "#a69aff",   # Replicka violet, used sparingly
+    "bg": "#07060d",       # page, deep near-black with a violet cast
+    "panel": "#0b0a15",    # panel fill
+    "raised": "#14112a",   # buttons, plates
+    "line": "#2a2350",     # borders
+    "soft": "#171330",     # hairlines inside panels
+    "ink": "#f6f3ff",      # bright type
+    "text": "#cfc9e8",     # body copy
+    "muted": "#9d96bd",    # secondary text
+    "dim": "#625c88",      # tertiary text
+    "accent": "#9d6bff",   # primary: expressive violet
+    "accent2": "#c9b0ff",  # light violet
+    "blue": "#3fb8ff",     # complementary: electric blue
 }
 
 # Graphics render inside <img>, so only system fonts are available.
@@ -21,8 +24,8 @@ FONTS = {
     "sans": "system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
     "mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace",
 }
-# Average advance width in em, used to wrap and centre text without a font engine.
-# Deliberately a little generous so text never overruns its panel.
+# Average advance width in em, used to wrap text without a font engine (a little generous).
 ADV = {"serif": 0.52, "sans": 0.54, "mono": 0.61}
 
-HEAT = ["#17161b", "#2a2931", "#46444f", "#6f6c7b", C["accent"]]
+# Contribution "stars": quiet -> bright
+HEAT = ["#2b2455", "#6b4bd6", "#9d6bff", "#c9b0ff", "#3fb8ff"]

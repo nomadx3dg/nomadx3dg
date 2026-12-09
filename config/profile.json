@@ -17,97 +17,118 @@
     "TikTok": "https://www.tiktok.com/@nomadx3dg",
     "Email": "mailto:moqxcz@gmail.com"
   },
-  "skills": {
-    "languages": [
-      [
-        "C",
-        "c"
-      ],
-      [
-        "C++",
-        "cplusplus"
-      ],
-      [
-        "Rust",
-        "rust"
-      ],
-      [
-        "Go",
-        "go"
-      ],
-      [
-        "Python",
-        "python"
-      ],
-      [
-        "SQL",
-        ""
-      ],
-      [
-        "HTML",
-        "html5"
-      ],
-      [
-        "CSS",
-        "css"
-      ],
-      [
-        "JavaScript",
-        "javascript"
+  "skills": [
+    {
+      "title": "systems & low-level",
+      "items": [
+        [
+          "C",
+          "c"
+        ],
+        [
+          "C++",
+          "cplusplus"
+        ],
+        [
+          "Rust",
+          "rust"
+        ],
+        [
+          "Go",
+          "go"
+        ]
       ]
-    ],
-    "tools": [
-      [
-        "React",
-        "react"
-      ],
-      [
-        "Vite",
-        "vite"
-      ],
-      [
-        "Linux",
-        "linux"
-      ],
-      [
-        "Git",
-        "git"
-      ],
-      [
-        "Neovim",
-        "neovim"
-      ],
-      [
-        "GitHub Actions",
-        "githubactions"
+    },
+    {
+      "title": "web & interfaces",
+      "items": [
+        [
+          "JavaScript",
+          "javascript"
+        ],
+        [
+          "HTML",
+          "html5"
+        ],
+        [
+          "CSS",
+          "css"
+        ],
+        [
+          "React",
+          "react"
+        ],
+        [
+          "Vite",
+          "vite"
+        ]
       ]
-    ]
-  },
+    },
+    {
+      "title": "python & sql",
+      "items": [
+        [
+          "Python",
+          "python"
+        ],
+        [
+          "SQL",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "daily drivers",
+      "items": [
+        [
+          "Linux",
+          "linux"
+        ],
+        [
+          "Git",
+          "git"
+        ],
+        [
+          "Neovim",
+          "neovim"
+        ],
+        [
+          "GitHub Actions",
+          "githubactions"
+        ]
+      ]
+    }
+  ],
   "projects": [
     {
       "repo": "cubicle",
       "description": "An interactive 3D renderer for terminals: spinning models, ASCII and colour output, with an optional GPU backend.",
-      "kicker": "terminal-native 3D rendering"
+      "kicker": "terminal-native 3D rendering",
+      "layout": "feature"
     },
     {
       "repo": "echostar",
       "description": "A chess engine that learns a player's style, then chooses among moves kept near Stockfish's best line. Experimental prototype.",
-      "kicker": "style-aware chess engine · experimental"
+      "kicker": "style-aware chess engine · experimental",
+      "layout": "half"
     },
     {
       "repo": "Unprompted-AI",
       "description": "A compact byte-level language model trained from random weights on local English, Indonesian and Python text.",
-      "kicker": "byte-level language model · experimental"
+      "kicker": "byte-level language model · experimental",
+      "layout": "half"
     },
     {
       "repo": "replicka",
       "description": "A minimal static portfolio with live GitHub data and configurable themes.",
-      "kicker": "portfolio · the primary visual reference"
+      "kicker": "portfolio · the primary visual reference",
+      "layout": "wide"
     },
     {
       "repo": "vigilante.web",
       "description": "An experimental React and Vite personal site with a music player, live GitHub activity and playful interactions.",
-      "kicker": "the experimental personal site"
+      "kicker": "the experimental personal site",
+      "layout": "narrow"
     }
   ],
   "footer": "always on the move."
