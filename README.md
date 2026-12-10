@@ -30,7 +30,7 @@ I'm Nomad, a student and maker into philosophy, programming, and drawing. I buil
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-activity.svg?v=9189d259"><img src="assets/light/h-activity.svg?v=9371e24c" width="100%" alt="04 — ACTIVITY" /></picture>
 
-<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=489deb61"><img src="assets/light/latest.svg?v=5b067a05" width="100%" alt="Recent public GitHub activity" /></picture></a>
+<a href="https://github.com/nomadx3dg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/latest.svg?v=c2a17311"><img src="assets/light/latest.svg?v=67960dbc" width="100%" alt="Recent public GitHub activity" /></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg?v=81ef4f0d"><img src="assets/light/heatmap.svg?v=b66cacff" width="100%" alt="GitHub contribution activity over the past year" /></picture>
 
