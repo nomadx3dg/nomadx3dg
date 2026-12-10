@@ -1,7 +1,11 @@
 """Small SVG helpers. Components compose these and return complete SVG documents."""
 from xml.sax.saxutils import escape
 
-from .tokens import ADV, C, FONTS
+import base64
+import re
+from pathlib import Path
+
+from .tokens import ADV, C, FACES, FONTS
 
 
 def n(v):
@@ -100,11 +104,46 @@ def icon(d, x, y, size, fill="ink"):
     return f'<path transform="translate({n(x)},{n(y)}) scale({n(size / 24)})" d="{d}" fill="{col(fill)}"/>'
 
 
+FONT_DIR = Path(__file__).resolve().parent.parent / "fonts"
+_b64, _missing = {}, set()
+
+
+def _face_css(markup):
+    """@font-face rules (base64 woff2) for each family/weight the markup actually uses."""
+    used, cur = set(), ("", "400")
+    for m in re.finditer(r"<(text|tspan)\b([^>]*)>", markup):
+        attrs = m.group(2)
+        fam = re.search(r"font-family=\"'([^']+)'", attrs)
+        wgt = re.search(r'font-weight="(\d+)"', attrs)
+        if m.group(1) == "text" or fam:
+            cur = (fam.group(1) if fam else cur[0], wgt.group(1) if wgt else "400")
+        elif wgt:
+            cur = (cur[0], wgt.group(1))
+        used.add(cur)
+    css = ""
+    for family, weight in sorted(used):
+        stem = FACES.get(family)
+        if not stem:
+            continue
+        key = f"{stem}-{weight}"
+        path = FONT_DIR / f"{key}.woff2"
+        if not path.exists():
+            if key not in _missing:
+                _missing.add(key)
+                print(f"[fonts] {key}.woff2 not found: {family} {weight} falls back to the system stack")
+            continue
+        if key not in _b64:
+            _b64[key] = base64.b64encode(path.read_bytes()).decode()
+        css += (f"@font-face{{font-family:'{family}';font-weight:{weight};font-style:normal;"
+                f"src:url(data:font/woff2;base64,{_b64[key]}) format('woff2')}}")
+    return f"<style>{css}</style>" if css else ""
+
+
 def doc(w, h, body, title, desc="", defs=""):
     ids = 't d' if desc else 't'
     d = f'<desc id="d">{escape(desc)}</desc>' if desc else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-            f'role="img" aria-labelledby="{ids}"><title id="t">{escape(title)}</title>{d}{defs}{body}</svg>')
+            f'role="img" aria-labelledby="{ids}"><title id="t">{escape(title)}</title>{d}{_face_css(body)}{defs}{body}</svg>')
 
 
 DOTS = ('<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#ffffff" opacity=".07"/></pattern>')

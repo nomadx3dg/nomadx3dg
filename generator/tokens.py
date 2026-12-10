@@ -17,13 +17,15 @@ C = {
     "lav": "#a9a4c2",      # very subtle lavender, used only in the hero
 }
 
-# Graphics render inside <img>, so only system fonts are available.
+# Graphics render inside <img>, where web fonts cannot be linked. Faces found in fonts/ are
+# embedded (subset, base64) into every SVG that uses them; the stacks below are only the fallback.
 FONTS = {
-    "serif": "Georgia,'Iowan Old Style','Palatino Linotype','Noto Serif','DejaVu Serif',serif",
-    "sans": "system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
-    "mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace",
+    "display": "'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
+    "sans": "'Satoshi',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
+    "mono": "'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace",
 }
-# Average advance width in em, used to wrap and centre text without a font engine.
-ADV = {"serif": 0.52, "sans": 0.54, "mono": 0.61}
+FACES = {"Bricolage Grotesque": "bricolage-grotesque", "Satoshi": "satoshi", "IBM Plex Mono": "ibm-plex-mono"}
+# Average advance width in em, used to wrap text without a font engine (a little generous).
+ADV = {"display": 0.55, "sans": 0.53, "mono": 0.6}
 
 HEAT = ["#1b1b20", "#2b2a31", "#47454f", "#7c7a86", C["accent"]]

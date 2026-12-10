@@ -66,12 +66,12 @@ def banner(p):
                   f'<g transform="translate({figure_x},{gy})" fill="#040406" stroke="#040406"><circle cx="0" cy="-17" r="2.4" stroke="none"/>'
                   '<path d="M-3.4 0L-2.4-13h4.8L3.4 0z" stroke="none"/><path d="M7-21V1" stroke-width="1.1"/><path d="M-2 -11L5-12" stroke-width="1.1"/></g>'
                   f'<circle cx="{figure_x + 7}" cy="{gy - 21}" r="2.1" fill="{C["lav"]}"/>')
-    b += (f'<text x="{W / 2}" y="132" font-family="{FONTS["serif"]}" font-size="50" fill="{C["ink"]}" text-anchor="middle" '
-          f'letter-spacing=".5">Welcome to <tspan font-style="italic" fill="#c9c6d6">Nomad\u2019s</tspan> GitHub</text>')
-    b += text(W / 2, 166, p["tagline"], 13, "muted", "mono", anchor="middle", spacing=3) + line(W / 2 - 22, 184, W / 2 + 22, 184, "lav", 1, opacity=.7)
+    b += (f'<text x="{W / 2}" y="132" font-family="{FONTS["display"]}" font-size="52" font-weight="500" fill="{C["ink"]}" text-anchor="middle" '
+          f'letter-spacing="-.8">Welcome to <tspan font-weight="800" fill="#c9c6d6">Nomad\u2019s</tspan> <tspan font-weight="700">GitHub</tspan></text>')
+    b += text(W / 2, 167, p["tagline"], 15, "muted", "sans", 500, anchor="middle", spacing=.6) + line(W / 2 - 22, 184, W / 2 + 22, 184, "lav", 1, opacity=.7)
     b += text(PAD, 44, "</>", 15, "muted", "mono")
-    b += text(PAD, h - 16, "field journal / vol. 01", 10.5, "dim", "mono", spacing=1.2)
-    b += text(W - PAD, h - 16, p["github_username"], 10.5, "dim", "mono", anchor="end", spacing=1.2)
+    b += text(PAD, h - 16, "field journal / vol. 01", 11, "dim", "mono")
+    b += text(W - PAD, h - 16, p["github_username"], 11, "dim", "mono", anchor="end")
     for x in range(PAD + 150, W - PAD - 150, 25):
         b += line(x, h - 14, x, h - (18 if (x - PAD) % 100 == 50 else 16), "dim", 1, opacity=.5)
     for x, y, dx, dy in ((14, 14, 1, 1), (W - 14, 14, -1, 1), (14, h - 14, 1, -1), (W - 14, h - 14, -1, -1)):
@@ -88,13 +88,13 @@ NOTES = ("who", "toolbox", "work", "numbers")
 
 def heading(idx, title):
     h, cy = 52, 26
-    tw = measure(title, 24, "serif") + 8
+    tw = measure(title, 27, "display") + 8
     note = NOTES[idx - 1] if idx <= len(NOTES) else ""
-    b = text(2, cy + 4, f"\u2116 {idx:02d}", 11.5, "muted", "mono", spacing=1.2)
+    b = text(2, cy + 4, f"\u2116 {idx:02d}", 11.5, "muted", "mono")
     b += line(52, cy, W / 2 - tw / 2 - 22, cy) + line(W / 2 + tw / 2 + 22, cy, W - 52 - len(note) * 7, cy)
     b += rect(W / 2 - tw / 2 - 26, cy - 3, 6, 6, "accent") + rect(W / 2 + tw / 2 + 20, cy - 3, 6, 6, "none", "muted")
-    b += text(W / 2, cy + 8, title, 24, "ink", "serif", anchor="middle")
-    b += text(W - 2, cy + 4, f"/ {note}", 11, "dim", "mono", anchor="end", spacing=1.2)
+    b += text(W / 2, cy + 9, title, 27, "ink", "display", 700, anchor="middle", spacing=-.4)
+    b += text(W - 2, cy + 4, f"/ {note}", 11, "dim", "mono", anchor="end")
     return doc(W, h, rect(0, 0, W, h, "bg") + b, title)
 
 
@@ -114,11 +114,11 @@ def _glyph(slug):
 
 def social(name, i=0):
     slug = "".join(ch for ch in name.lower() if ch.isalnum() or ch == ".")
-    label = name.upper()
-    w = int(14 + 16 + 9 + measure(label, 11.5, "mono", 1.2) + 16)
+    label = name
+    w = int(14 + 16 + 9 + measure(label, 13, "sans", .1) + 18)
     b = rect(.5, .5, w - 1, 35, "raised", "line") + rect(1, 33, 14, 2, "accent")
     b += f'<g transform="translate(14,10) scale({16 / 24})">{_glyph(slug)}</g>'
-    b += text(39, 22.5, label, 11.5, "ink", "mono", spacing=1.2)
+    b += text(39, 23, label, 13, "ink", "sans", 500, spacing=.1)
     return w, doc(w, 37, b, name)
 
 
@@ -146,33 +146,33 @@ def _plate(w, h):
     b += path("M" + " L".join(f"{n(x)},{n(y)}" for x, y in pts), "none", "dim", 1, extra='stroke-dasharray="3 4"')
     b += "".join(circle(x, y, 2.4, "ink") for x, y in pts[:-1])
     b += circle(*pts[-1], 5, "none", "accent") + circle(*pts[-1], 2, "accent")
-    b += text(w / 2, h - 14, "fig. 01 \u2014 wayfinding", 10, "dim", "mono", anchor="middle", spacing=1)
+    b += text(w / 2, h - 14, "fig. 01 \u2014 wayfinding", 10, "dim", "mono", anchor="middle")
     return b
 
 
 def about(p):
     colw = 500
-    lead = wrap(p["lead"], colw, 30, "serif")
-    bio = wrap(p["bio"], colw, 16, "sans")
+    lead = wrap(p["lead"], colw, 32, "display")
+    bio = wrap(p["bio"], colw, 16.5, "sans")
     rows = [("working on", p["status"]["working_on"]), ("learning", p["status"]["learning"]),
             ("ask me about", p["status"]["ask_me_about"]), ("based in", p["status"]["based_in"].lower())]
     y, b = 66, ""
     for ln in lead:
         spans = ""
         for word in ln.split():
-            fill = f' fill="{C["lav"]}" font-style="italic"' if word == "weird" else ""
+            fill = f' fill="{C["lav"]}" font-weight="800"' if word == "weird" else ""
             spans += f"<tspan{fill}>{word}</tspan> "
-        b += f'<text x="{PAD}" y="{y}" font-family="{FONTS["serif"]}" font-size="30" fill="{C["ink"]}" letter-spacing="-.2">{spans.strip()}</text>'
+        b += f'<text x="{PAD}" y="{y}" font-family="{FONTS["display"]}" font-size="32" font-weight="500" fill="{C["ink"]}" letter-spacing="-.6">{spans.strip()}</text>'
         y += 38
     b += rect(PAD, 24, 28, 2, "accent")
     y += 6
     for ln in bio:
-        b += text(PAD, y, ln, 16, "muted", "sans")
-        y += 26
+        b += text(PAD, y, ln, 16.5, "muted", "sans")
+        y += 27
     y += 18
     for k, v in rows:
         b += line(PAD, y - 17, PAD + colw, y - 17, "soft")
-        b += rect(PAD, y - 7, 4, 4, "deep") + text(PAD + 14, y, k.upper(), 11, "dim", "mono", spacing=1.2) + text(PAD + 160, y, v, 14, "ink", "mono")
+        b += rect(PAD, y - 7, 4, 4, "deep") + text(PAD + 14, y, k, 13.5, "muted", "sans", 500) + text(PAD + 160, y, v, 15, "ink", "sans", 500)
         y += 32
     h = y - 8
     pw = 214
@@ -186,11 +186,11 @@ def about(p):
 # ---------------------------------------------------------------- technologies
 def _badge(name, slug, x, y, hi=False):
     iw = 14 + 7 if slug in ICONS else 0
-    w = 16 + iw + measure(name, 12, "mono") + 16
+    w = 16 + iw + measure(name, 13, "sans") + 16
     b = rect(x + .5, y + .5, w - 1, 27, "raised", "line", rx=14)
     if iw:
         b += icon(ICONS[slug], x + 14, y + 7, 14, "accent" if hi else "muted")
-    b += text(x + 14 + iw, y + 18.5, name, 12, "ink", "mono")
+    b += text(x + 14 + iw, y + 18.5, name, 13, "ink", "sans", 500)
     return b, w
 
 
@@ -201,8 +201,8 @@ def technologies(p):
         if gi:
             b += line(PAD, y - 12, W - PAD, y - 12, "soft")
         b += rect(PAD, y + 9, 5, 5, "accent" if gi % 2 == 0 else "deep")
-        b += text(PAD + 16, y + 18.5, g["title"].upper(), 11, "muted", "mono", spacing=1.2)
-        b += text(PAD + 16, y + 34, f"{len(g['items']):02d} entries", 9.5, "dim", "mono", spacing=1)
+        b += text(PAD + 16, y + 17, g["title"], 15, "ink", "display", 700, spacing=-.2)
+        b += text(PAD + 16, y + 34, f"{len(g['items']):02d} entries", 10.5, "dim", "mono")
         x = left
         for name, slug in g["items"]:
             piece, w = _badge(name, slug, x, y, hi=gi % 2 == 0)
@@ -226,15 +226,15 @@ def project(i, p, meta):
     tx = 112
     b = ""
     if feat:
-        b += rect(0, 0, 4, h, "accent") + text(PAD, 74, f"{i:02d}", 46, "accent", "serif")
+        b += rect(0, 0, 4, h, "accent") + text(PAD, 74, f"{i:02d}", 46, "accent", "display", 800, spacing=-1)
     else:
-        b += text(PAD, 70, f"{i:02d}", 40, "dim", "serif")
-    b += text(tx, 40, p["kicker"].upper(), 11, "accent" if feat else "muted", "mono", spacing=1.2)
-    b += text(tx, 76 if feat else 72, p["repo"], 34 if feat else 28, "ink", "serif")
-    b += text(px - 24, 40, "\u2197", 15, "accent", "mono", anchor="end")
-    top = 108 if feat else 100
-    for k, ln in enumerate(wrap(p["description"], px - tx - 32, 15.5 if feat else 15, "sans")[:3]):
-        b += text(tx, top + k * 22, ln, 15.5 if feat else 15, "muted", "sans")
+        b += text(PAD, 70, f"{i:02d}", 40, "dim", "display", 700, spacing=-1)
+    b += text(tx, 40, p["kicker"], 11.5, "accent" if feat else "muted", "mono")
+    b += text(tx, 76 if feat else 72, p["repo"], 36 if feat else 29, "ink", "display", 800 if feat else 700, spacing=-.6)
+    b += text(px - 24, 40, "\u2197", 16, "accent", "sans", 500, anchor="end")
+    top = 110 if feat else 102
+    for k, ln in enumerate(wrap(p["description"], px - tx - 32, 15.5, "sans")[:3]):
+        b += text(tx, top + k * 23, ln, 15.5, "muted", "sans")
     bits = []
     if meta.get("language"):
         bits.append(meta["language"].lower())
@@ -270,8 +270,8 @@ def stats(s):
         if i:
             b += line(x, 24, x, h - 24, "soft")
         b += rect(x + 26, 30, 16, 2, "accent" if hi else "line")
-        b += text(x + 26, 80, "\u2014" if v is None else f"{v:,}", 50, "accent" if hi else ("dim" if v is None else "ink"), "serif")
-        b += text(x + 26, 106, label.upper(), 10.5, "muted", "mono", spacing=1.2)
+        b += text(x + 26, 80, "\u2014" if v is None else f"{v:,}", 52, "accent" if hi else ("dim" if v is None else "ink"), "display", 700, spacing=-1.5)
+        b += text(x + 26, 107, label, 13.5, "muted", "sans", 500)
         parts.append(f"{label}: {'unavailable' if v is None else v}")
     alt = "Public GitHub statistics \u2014 " + ", ".join(parts) + "."
     return panel(W, h, b, "GitHub statistics", alt), alt
@@ -290,7 +290,7 @@ def heatmap(calendar):
     peak = max(list(window.values()) + [1])
     total = sum(window.values())
     _, best = streaks(window)
-    b = text(PAD, 40, "CONTRIBUTIONS", 11, "muted", "mono", spacing=1.4) + rect(PAD, 48, 16, 1.5, "accent")
+    b = text(PAD, 40, "contributions", 15, "ink", "display", 700, spacing=-.2) + rect(PAD, 48, 16, 1.5, "accent")
     b += text(W - PAD, 40, f"{total} in the past year  \u00b7  longest streak {best}d", 11.5, "muted", "mono", anchor="end")
     for di, lab in ((1, "M"), (3, "W"), (5, "F")):
         b += text(PAD + 2, y0 + di * pitch + 9, lab, 9, "dim", "mono")
@@ -331,5 +331,5 @@ def footer(p):
     h = 98
     b = rect(0, 0, W, h, "bg") + line(0, 22, W / 2 - 14, 22, "line") + line(W / 2 + 14, 22, W, 22, "line")
     b += path(f"M{W / 2},15L{W / 2 + 7},22L{W / 2},29L{W / 2 - 7},22Z", "none", "accent", 1.2)
-    b += text(W / 2, 72, p["footer"], 28, "ink", "serif", anchor="middle", italic=True)
+    b += text(W / 2, 71, p["footer"], 32, "ink", "display", 700, anchor="middle", spacing=-.8)
     return doc(W, h, b, p["footer"])

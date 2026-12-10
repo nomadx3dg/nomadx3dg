@@ -46,7 +46,7 @@ def cubicle(w, h):
     out = f'<ellipse cx="{n(w / 2)}" cy="{n(h / 2 + s * 1.45)}" rx="{n(s * 1.3)}" ry="{n(s * .3)}" fill="#000" opacity=".35"/>'
     for k in range(1, 4):
         out += line(10, h - 14 - k * 9, w - 10, h - 14 - k * 9, "soft", 1)
-    return out + _cube(w / 2, h / 2 - 2, s) + text(10, 16, "x y z", 9, "dim", "mono", spacing=1.5)
+    return out + _cube(w / 2, h / 2 - 2, s) + text(10, 16, "x y z", 9.5, "dim", "mono")
 
 
 def echostar(w, h):
@@ -68,7 +68,7 @@ def echostar(w, h):
     for k, (c, r) in enumerate(route):
         x, y = at(c, r)
         out += circle(x, y, 2.4 if k < len(route) - 1 else 4, "ink" if k < len(route) - 1 else "accent")
-    return out + text(10, 16, "a\u2013h", 9, "dim", "mono", spacing=1.5)
+    return out + text(10, 16, "a\u2013h", 9.5, "dim", "mono")
 
 
 def unprompted(w, h):
@@ -78,12 +78,12 @@ def unprompted(w, h):
         for c in range(5):
             x, y = x0 + c * cw, y0 + r * rh
             if r == 0:
-                out += text(x, y, ("4e", "6f", "6d", "61", "64")[c], 13, "ink", "mono", 600)
+                out += text(x, y, ("4e", "6f", "6d", "61", "64")[c], 13, "ink", "mono", 500)
             else:
                 out += text(x, y, f"{rng.randrange(256):02x}", 13, "muted", "mono", opacity=round(.5 - r * .2, 2))
-    out += text(x0 + 5 * cw, y0, "??", 13, "accent", "mono", 700)
-    out += line(x0, y0 + 9, w - 16, y0 + 9, "soft") + text(16, 16, "bytes in \u2192 next byte out", 9, "dim", "mono", spacing=1)
-    return out + text(16, h - 12, "N o m a d", 9, "dim", "mono", spacing=2)
+    out += text(x0 + 5 * cw, y0, "??", 13, "accent", "mono", 500)
+    out += line(x0, y0 + 9, w - 16, y0 + 9, "soft") + text(16, 16, "bytes in \u2192 next byte out", 9.5, "dim", "mono")
+    return out + text(16, h - 12, "nomad", 9.5, "dim", "mono")
 
 
 def replicka(w, h):
@@ -97,13 +97,13 @@ def replicka(w, h):
     out += rect(x + 2 * gap - r, y - r, 2 * r, 2 * r, "none", "muted", 1.4)
     out += path(f"M{n(x + 3 * gap)},{n(y - r)}L{n(x + 3 * gap + r)},{n(y + r)}L{n(x + 3 * gap - r)},{n(y + r)}Z", "none", "muted", 1.4)
     out += circle(x + 4 * gap, y, r, "none", "accent", 1.4) + circle(x + 4 * gap, y, 2.6, "accent")
-    return out + text(10, 16, "grid / marks", 9, "dim", "mono", spacing=1.2)
+    return out + text(10, 16, "grid / marks", 9.5, "dim", "mono")
 
 
 def vigilante(w, h):
     x, y = 22, h / 2 - 14
-    out = text(x, y, "build", 22, "ink", "serif") + text(x + 18, y + 26, "something", 22, "ink", "serif")
-    out += text(x + 4, y + 52, "different.", 22, "accent", "serif", italic=True)
+    out = text(x, y, "build", 22, "muted", "display", 500, spacing=-.4) + text(x + 14, y + 27, "something", 26, "ink", "display", 800, spacing=-.8)
+    out += text(x + 4, y + 54, "different.", 22, "accent", "display", 700, spacing=-.4)
     return out + line(x + 4, y + 60, x + 100, y + 60, "accent", 1, opacity=.6)
 
 
