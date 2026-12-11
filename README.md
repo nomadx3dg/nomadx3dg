@@ -28,8 +28,8 @@
 
 <img src="assets/heading-4.svg?v=f943f557" width="100%" alt="GitHub statistics" />
 
-<img src="assets/stats.svg?v=1d21b1cc" width="100%" alt="Public GitHub statistics — repositories: 6, stars: 0, public commits: 77, pull requests: 2, issues: 0." />
+<img src="assets/stats.svg?v=d76ec072" width="100%" alt="Public GitHub statistics — repositories: 6, stars: 0, public commits: 82, pull requests: 2, issues: 0." />
 
-<img src="assets/heatmap.svg?v=367770bd" width="100%" alt="Contribution heatmap for the past year: 154 contributions, longest streak 6 days." />
+<img src="assets/heatmap.svg?v=82cbbcd3" width="100%" alt="Contribution heatmap for the past year: 154 contributions, longest streak 6 days." />
 
 <img src="assets/footer.svg?v=b78c69aa" width="100%" alt="always on the move." />
